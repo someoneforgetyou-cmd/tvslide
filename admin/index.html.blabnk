@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ፉላ ፉላ ካፌ - አስተዳዳሪ ፓነል</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+    <!-- ========================================= -->
+    <!-- HEADER -->
+    <!-- ========================================= -->
+    <header class="admin-header">
+        <div class="header-content">
+            <div class="logo-section">
+                <span class="logo-icon">🍽️</span>
+                <h1>ፉላ ፉላ ካፌ</h1>
+                <span class="admin-badge">አስተዳዳሪ</span>
+            </div>
+            <div class="header-actions">
+                <a href="../index.html" class="btn-view-menu" target="_blank">
+                    👁️ ሜኑ ይመልከቱ
+                </a>
+                <span class="online-status" id="onlineStatus">🟢 መስመር ላይ</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================= -->
+    <!-- MAIN CONTAINER -->
+    <!-- ========================================= -->
+    <div class="admin-container">
+
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="sidebar-menu">
+                <button class="sidebar-item active" data-tab="add">
+                    <span>➕</span> አዲስ ምግብ ያክሉ
+                </button>
+                <button class="sidebar-item" data-tab="list">
+                    <span>📋</span> ምግቦች ዝርዝር
+                </button>
+                <button class="sidebar-item" data-tab="settings">
+                    <span>⚙️</span> ቅንብሮች
+                </button>
+            </div>
+            <div class="sidebar-footer">
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-label">📊 ጠቅላላ</span>
+                        <span class="stat-value" id="totalItems">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">🟢 ንቁ</span>
+                        <span class="stat-value" id="activeItems">0</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+
+            <!-- ================================ -->
+            <!-- TAB 1: ADD NEW FOOD -->
+            <!-- ================================ -->
+            <section id="tab-add" class="tab-content active">
+                <div class="form-header">
+                    <h2>➕ አዲስ ምግብ ያስገቡ</h2>
+                    <p>የምግቡን መረጃ እና ፎቶ ይሙሉ</p>
+                </div>
+
+                <form id="menuForm" class="admin-form">
+                    
+                    <!-- Image Upload -->
+                    <div class="form-group image-upload-group">
+                        <label for="foodImage">📸 የምግብ ፎቶ</label>
+                        <div class="image-upload-area" id="imageUploadArea">
+                            <input type="file" id="foodImage" accept="image/*" required>
+                            <div class="upload-placeholder" id="uploadPlaceholder">
+                                <span class="upload-icon">🖼️</span>
+                                <p>ፎቶውን ይምረጡ ወይም ይጎትቱ</p>
+                                <small>JPG, PNG, WebP - ከ 5MB በታች</small>
+                            </div>
+                            <div class="image-preview" id="imagePreview" style="display: none;">
+                                <img id="previewImg" src="" alt="Preview">
+                                <button type="button" class="remove-image" id="removeImage">✕</button>
+                            </div>
+                        </div>
+                        <div class="upload-progress" id="uploadProgress" style="display: none;">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
+                            </div>
+                            <span class="progress-text" id="progressText">0%</span>
+                        </div>
+                    </div>
+
+                    <!-- Food Name -->
+                    <div class="form-group">
+                        <label for="foodName">📝 የምግብ ስም</label>
+                        <input type="text" id="foodName" placeholder="ለምሳሌ: የበሬ ጥብስ" required>
+                        <div class="char-counter"><span id="nameCount">0</span>/50</div>
+                    </div>
+
+                    <!-- Category -->
+                    <div class="form-group">
+                        <label for="foodCategory">📂 ምድብ</label>
+                        <select id="foodCategory" required>
+                    <option value="">ምድብ ይምረጡ</option>
+                    <option value="ጁስ ና ሼክ">ጁስ ና ሼክ</option>
+                    <option value="ምግብ">ምግብ</option>
+                    <option value="ምሳ">ምሳ</option>
+                      <option value="ቀዝቃዛ መጠጥ ">ቀዝቃዛ መጠጥ</option>
+                    <option value="ቁርስ ነገሮች">ቁርስ ነገሮች</option>
+                    <option value="በርገር">በርገር</option>
+                    <option value="ትኩስ ነገሮች">ትኩስ ነገሮች</option>
+                    <option value="ቶርታ">ቶርታ</option>
+                    <option value="ኬክ">ኬክ</option>
+                    <option value="ኬክ ና ጣፋጭ">ኬክ ና ጣፋጭ</option>
+                    <option value="ወተት"> ወተት</option>
+                      <option value=" ፒዛ">ፒዛ</option>
+                    <option value="ሌሎች">ሌሎች</option>
+                        </select>
+                    </div>
+
+                    <!-- Price -->
+                    <div class="form-group">
+                        <label for="foodPrice">💰 ዋጋ (ETB)</label>
+                        <div class="price-input-group">
+                            <span class="price-currency">ETB</span>
+                            <input type="number" id="foodPrice" placeholder="0.00" min="0" step="0.01" required>
+                        </div>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="form-group">
+                        <label for="foodDescription">📖 መግለጫ</label>
+                        <textarea id="foodDescription" rows="4" placeholder="ስለ ምግቡ አጭር መግለጫ..."></textarea>
+                        <div class="char-counter"><span id="descCount">0</span>/200</div>
+                    </div>
+
+                    <!-- Special Offer -->
+                    <div class="form-group checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="foodSpecial">
+                            <span class="checkbox-custom"></span>
+                            ⭐ ልዩ ቅናሽ / ልዩ ምግብ
+                        </label>
+                    </div>
+
+                    <!-- Submit -->
+                    <div class="form-actions">
+                        <button type="reset" class="btn-reset">🔄 አጥፋ</button>
+                        <button type="submit" id="submitBtn" class="btn-submit">
+                            <span>📤 አስገባ</span>
+                            <span class="btn-spinner" style="display: none;">⏳</span>
+                        </button>
+                    </div>
+
+                    <div id="statusMessage" class="status-message"></div>
+
+                </form>
+            </section>
+
+            <!-- ================================ -->
+            <!-- TAB 2: FOOD LIST -->
+            <!-- ================================ -->
+            <section id="tab-list" class="tab-content">
+                <div class="list-header">
+                    <h2>📋 ምግቦች ዝርዝር</h2>
+                    <div class="list-controls">
+                        <input type="text" id="searchFood" placeholder="🔍 ፈልግ...">
+                        <select id="filterCategory">
+                            <option value="all">ሁሉም ምድቦች</option>
+                    <option value="ጁስ ና ሼክ">ጁስ ና ሼክ</option>
+                    <option value="ምግብ">ምግብ</option>
+                    <option value="ምሳ">ምሳ</option>
+                      <option value="ቀዝቃዛ መጠጥ ">ቀዝቃዛ መጠጥ</option>
+                    <option value="ቁርስ ነገሮች">ቁርስ ነገሮች</option>
+                    <option value="በርገር">በርገር</option>
+                    <option value="ትኩስ ነገሮች">ትኩስ ነገሮች</option>
+                    <option value="ቶርታ">ቶርታ</option>
+                    <option value="ኬክ">ኬክ</option>
+                    <option value="ኬክ ና ጣፋጭ">ኬክ ና ጣፋጭ</option>
+                    <option value="ወተት"> ወተት</option>
+                      <option value=" ፒዛ">ፒዛ</option>
+                    <option value="ሌሎች">ሌሎች</option>
+                        </select>
+                        <button class="btn-refresh" id="refreshList">🔄</button>
+                    </div>
+                </div>
+                <div class="food-list" id="foodList">
+                    <div class="loading-state">⏳ እየጫነ...</div>
+                </div>
+            </section>
+
+            <!-- ================================ -->
+            <!-- TAB 3: SETTINGS -->
+            <!-- ================================ -->
+            <section id="tab-settings" class="tab-content">
+                <h2>⚙️ ቅንብሮች</h2>
+                <div class="settings-grid">
+                    <div class="setting-card">
+                        <h3>🖼️ Cloudinary ቅንብሮች</h3>
+                        <p><strong>Cloud Name:</strong> <code>dzyjfg62y</code></p>
+                        <p><strong>Upload Preset:</strong> <code>restaurant_preset</code></p>
+                        <button class="btn-test-upload" id="testUpload">🧪 መገናኘት ይፈትሹ</button>
+                    </div>
+                    <div class="setting-card">
+                        <h3>🔥 የውሂብ ጎታ</h3>
+                        <p><strong>Collection:</strong> <code>menuItems</code></p>
+                        <p><strong>Status:</strong> <span id="dbStatus">🟢 ተገናኝቷል</span></p>
+                    </div>
+                    <div class="setting-card">
+                        <h3>🎨 ማሳያ ቅንብሮች</h3>
+                        <label>
+                            <input type="checkbox" id="autoSlide"> አውቶማቲክ ስላይድ
+                        </label>
+                        <label>
+                            <input type="number" id="slideDuration" value="7" min="3" max="15">
+                            ሰከንድ
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- TOAST NOTIFICATION -->
+    <!-- ========================================= -->
+    <div id="toast" class="toast" style="display: none;">
+        <span class="toast-icon">✅</span>
+        <span class="toast-message"></span>
+    </div>
+
+    <script type="module" src="admin.js"></script>
+</body>
+</html>

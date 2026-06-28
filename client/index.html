@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ፉላ ፉላ ካፌ - ሲኒማቲክ ዲጂታል ሜኑ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ========================================= -->
+    <!-- LAYER 1: BACKGROUND AMBIENT PARTICLES     -->
+    <!-- ========================================= -->
+    <div id="particlesCanvas"></div>
+
+    <!-- ========================================= -->
+    <!-- LAYER 2: OFFLINE INDICATOR                -->
+    <!-- ========================================= -->
+    <div id="offlineIndicator" class="offline-bar" style="display: none;">
+        📴 ከመስመር ውጭ ነዎት (የቀድሞው ዳታ እየታየ ነው)
+    </div>
+
+    <!-- ========================================= -->
+    <!-- LAYER 3: CINEMATIC PROMO BANNER           -->
+    <!-- ========================================= -->
+    <div id="promoBanner" class="promo-banner cinematic">
+        <div class="promo-text">
+            <span class="promo-emoji">🎉</span>
+            <span class="promo-main">ልዩ ቅናሽ! 20% ይቀንሱ</span>
+            <span class="promo-badge pulse-glow">በቀን እስከ 12:00</span>
+            <span class="promo-emoji">🔥</span>
+            <button class="close-promo" onclick="closePromo()">✕</button>
+        </div>
+        <div class="promo-progress"></div>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- LAYER 4: MAIN DASHBOARD                   -->
+    <!-- ========================================= -->
+    <div class="menu-dashboard">
+        
+        <!-- LEFT PANEL -->
+        <div class="info-panel">
+            
+            <!-- Brand Header -->
+            <div class="brand-header animate-float">
+                <span class="logo-dot animate-pulse-glow"></span>
+                <h2 class="restaurant-name animate-gradient-text">ፉላ ፉላ ካፌ</h2>
+                <span class="brand-subtitle animate-fade">⭐ ምርጥ ጥራት</span>
+                <!-- Real-time status indicator -->
+                <span class="live-status" id="liveStatus">🟢 በቀጥታ</span>
+            </div>
+
+            <!-- Ambient Sparks -->
+            <div class="spark-container">
+                <div class="spark"></div><div class="spark"></div>
+                <div class="spark"></div><div class="spark"></div>
+                <div class="spark"></div><div class="spark"></div>
+                <div class="spark"></div><div class="spark"></div>
+                <div class="spark"></div><div class="spark"></div>
+            </div>
+
+            <!-- Slide Details -->
+            <div class="slide-wrapper" id="slideWrapper">
+                <div class="slide-details" id="slideDetails">
+                    <div class="badge-wrapper">
+                        <span id="slideCategory" class="badge animate-stagger">ምድብ</span>
+                        <span class="badge-icon">✦</span>
+                    </div>
+                    
+                    <h1 id="slideName" class="food-title animate-typewriter">የምግብ ስም</h1>
+                    
+                    <p id="slideDescription" class="food-desc animate-fade-up">የምግቡ አጭር መግለጫ...</p>
+                    
+                    <div class="price-container animate-bounce-in">
+                        <span class="currency">ETB</span>
+                        <span id="slidePrice" class="price-value">0.00</span>
+                        <span class="price-float">✨</span>
+                    </div>
+
+                    <button class="order-btn animate-slide-btn">
+                        <span>📱 አሁን ይዘዙ</span>
+                        <span class="btn-arrow">→</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="progress-track">
+                <div id="progressBar" class="progress-bar"></div>
+                <div class="progress-glow"></div>
+            </div>
+
+            <!-- Slide Counter -->
+            <div class="slide-counter">
+                <span id="slideNumber">01</span>
+                <span class="counter-total">/ <span id="totalSlides">00</span></span>
+            </div>
+        </div>
+
+        <!-- RIGHT PANEL - VISUAL -->
+        <div class="visual-panel">
+            
+            <!-- Parallax Overlay -->
+            <div class="parallax-overlay"></div>
+            
+            <!-- PHOTO CAROUSEL -->
+            <div class="photo-carousel" id="photoCarousel">
+                <div class="carousel-track" id="carouselTrack">
+                    <!-- Dynamic slides inserted by JS -->
+                </div>
+            </div>
+            
+            <!-- Image Overlays -->
+            <div class="image-overlay-top"></div>
+            <div class="image-overlay-bottom"></div>
+            <div class="image-overlay-side"></div>
+
+            <!-- Floating Special Offer Badge -->
+            <div class="special-offer cinematic-badge">
+                <div class="offer-ring"></div>
+                <span class="offer-percent">-20%</span>
+                <small class="offer-label">በዛሬው እለት</small>
+                <div class="offer-sparkles">✦ ✦ ✦</div>
+            </div>
+
+            <!-- Floating Food Icons -->
+            <div class="floating-icons">
+                <span class="float-icon" style="top:15%;left:10%;animation-delay:0s;">🍽️</span>
+                <span class="float-icon" style="top:75%;left:5%;animation-delay:1.5s;">☕</span>
+                <span class="float-icon" style="top:20%;right:15%;animation-delay:3s;">🥘</span>
+                <span class="float-icon" style="top:80%;right:8%;animation-delay:4.5s;">🍵</span>
+            </div>
+
+            <!-- QR Code Box -->
+            <div class="qr-overlay-box animate-float">
+                <div id="qrcode"></div>
+                <p>ስልኮት ስካን አድርገው ይዘዙ</p>
+                <div class="qr-pulse"></div>
+            </div>
+
+            <!-- Photo Indicators -->
+            <div class="photo-indicators" id="photoIndicators">
+                <!-- Generated by JS -->
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ========================================= -->
+    <!-- LAYER 5: CONFETTI OVERLAY                 -->
+    <!-- ========================================= -->
+    <div id="confettiContainer" class="confetti-container" style="display: none;"></div>
+
+    <!-- ========================================= -->
+    <!-- LAYER 6: LOADING SCREEN                   -->
+    <!-- ========================================= -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">ፉላ ፉላ ካፌ እየተጫነ...</div>
+        <div class="loading-bar"><div class="loading-bar-fill"></div></div>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- LAYER 7: REAL-TIME NOTIFICATION           -->
+    <!-- ========================================= -->
+    <div id="realtimeNotification" class="realtime-notification" style="display: none;">
+        <span class="notif-icon">🔄</span>
+        <span class="notif-message">ሜኑ ተሻሽሏል!</span>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- SCRIPTS                                   -->
+    <!-- ========================================= -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ፉላ ፉላ ካፌ ዲጂታል ሜኑ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="offlineIndicator" class="offline-bar" style="display: none;">
+        📴 ከመስመር ውጭ ነዎት (የቀድሞው ዳታ እየታየ ነው)
+    </div>
+
+    <div class="menu-dashboard">
+        
+        <div class="info-panel">
+            <div class="brand-header">
+                <span class="logo-dot"></span>
+                <h2 class="restaurant-name">ፉላ ፉላ ካፌ</h2>
+            </div>
+
+            <div class="slide-details" id="slideDetails">
+                <span id="slideCategory" class="badge">ምድብ</span>
+                <h1 id="slideName" class="food-title">የምግብ ስም</h1>
+                <p id="slideDescription" class="food-desc">የምግቡ አጭር መግለጫ...</p>
+                
+                <div class="price-container">
+                    <span class="currency">ETB</span>
+                    <span id="slidePrice" class="price-value">0.00</span>
+                </div>
+            </div>
+
+            <div class="progress-track">
+                <div id="progressBar" class="progress-bar"></div>
+            </div>
+        </div>
+
+        <div class="visual-panel">
+            <div class="image-overlay"></div>
+            <img id="slideImage" src="" alt="የምግብ ፎቶ" class="main-food-img">
+            
+            <div class="qr-overlay-box">
+                <div id="qrcode"></div>
+                <p>ስልኮት ስካን አድርገው ይዘዙ</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+// admin/admin.js
+import { db } from "../firebase-config.js";
+import { collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+const CLOUD_NAME = "dzyjfg62y";
+const UPLOAD_PRESET = "restaurant_preset"; 
+const CLOUDINARY_URL = `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`;
+
+const menuForm = document.getElementById("menuForm");
+const submitBtn = document.getElementById("submitBtn");
+const statusMessage = document.getElementById("statusMessage");
+
+// 🟢 የ HTML ፎርሙን ሰብሚት ኢቨንት በትክክል መያዝ
+menuForm.addEventListener("submit", async (e) => {
+    // ⚠️ በጣም ወሳኝ፦ ብሮውዘሩ ፔጁን ሪፍሬሽ እንዳያደርገው እዚህ ጋ እንቆልፈዋለን
+    e.preventDefault(); 
+    
+    // የፎርም ዳታዎችን መሰብሰብ
+    const name = document.getElementById("foodName").value;
+    const price = parseFloat(document.getElementById("foodPrice").value);
+    const category = document.getElementById("foodCategory").value;
+    const description = document.getElementById("foodDescription").value;
+    const imageFile = document.getElementById("foodImage").files[0];
+
+    // በተኑን ማሰናከል (Double-submit ለመከላከል)
+    submitBtn.disabled = true;
+    statusMessage.innerText = "⏳ ፎቶው ወደ Cloudinary እየተሰቀለ ነው...";
+    statusMessage.style.color = "orange";
+
+    try {
+        // 1. Cloudinary Upload
+        const formData = new FormData();
+        formData.append("file", imageFile);
+        formData.append("upload_preset", UPLOAD_PRESET);
+
+        console.log("Cloudinary መጫን ተጀምሯል...");
+        const cloudinaryResponse = await fetch(CLOUDINARY_URL, {
+            method: "POST",
+            body: formData
+        });
+
+        if (!cloudinaryResponse.ok) {
+            const errorData = await cloudinaryResponse.json();
+            console.error("Cloudinary Error Detail:", errorData);
+            throw new Error(`Cloudinary Error: ${errorData.error.message}`);
+        }
+
+        const cloudinaryData = await cloudinaryResponse.json();
+        const imageUrl = cloudinaryData.secure_url; 
+        console.log("ፎቶው ተጭኗል! URL:", imageUrl);
+
+        // 2. Firestore Save
+        statusMessage.innerText = "💾 መረጃው ወደ Firestore ዳታቤዝ እየተጻፈ ነው...";
+        statusMessage.style.color = "blue";
+
+        console.log("ወደ Firestore ለመላክ እየተሞከረ ነው...");
+        const docRef = await addDoc(collection(db, "menuItems"), {
+            name: name,
+            price: price,
+            category: category,
+            description: description,
+            imageUrl: imageUrl,
+            isAvailable: true,
+            createdAt: serverTimestamp()
+        });
+
+        console.log("✅ Firestore ስኬት! Document ID:", docRef.id);
+        
+        // ስክሪን ላይ ስኬቱን ማሳየት
+        statusMessage.innerText = "✅ ምግቡ እና ፎቶው በተሳካ ሁኔታ ዳታቤዝ ላይ ተቀምጠዋል!";
+        statusMessage.style.color = "green";
+        
+        // ፎርሙን ነጻ ማድረግ
+        menuForm.reset();
+
+    } catch (error) {
+        // ኮንሶል ላይ ሙሉውን ስህተት መወርወር (ከነ መስመር ቁጥሩ)
+        console.error("🚨 የፕሮጀክቱ ስህተት ዝርዝር፦", error);
+        statusMessage.innerText = `❌ ስህተት አጋጥሟል፦ ${error.message}`;
+        statusMessage.style.color = "red";
+    } finally {
+        // በተኑን መልሶ ማግበር
+        submitBtn.disabled = false;
+    }
+});

@@ -1,0 +1,1502 @@
+/* ========================================
+   ROOT VARIABLES
+   ======================================== */
+:root {
+    --bg-dark: #0a0b0d;
+    --panel-dark: #14171c;
+    --text-main: #ffffff;
+    --accent-gold: #ffb703;
+    --accent-green: #06d6a0;
+    --accent-red: #ff006e;
+    --accent-blue: #00b4d8;
+    --text-muted: #94a3b8;
+    --glow-gold: rgba(255, 183, 3, 0.4);
+    --glow-green: rgba(6, 214, 160, 0.4);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Noto Sans Ethiopic', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+}
+
+/* ========================================
+   LOADING SCREEN
+   ======================================== */
+.loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg-dark);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 99999;
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.loading-screen.hidden {
+    opacity: 0;
+    transform: scale(1.1);
+    pointer-events: none;
+}
+
+.loading-spinner {
+    width: 60px;
+    height: 60px;
+    border: 4px solid rgba(255, 183, 3, 0.1);
+    border-top: 4px solid var(--accent-gold);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.loading-text {
+    margin-top: 30px;
+    color: var(--text-muted);
+    font-size: 1.2rem;
+    animation: pulse-text 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse-text {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+}
+
+.loading-bar {
+    width: 200px;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    margin-top: 20px;
+    overflow: hidden;
+}
+
+.loading-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent-gold), var(--accent-green));
+    animation: loading-fill 2s ease forwards;
+}
+
+@keyframes loading-fill {
+    0% { width: 0%; }
+    100% { width: 100%; }
+}
+
+/* ========================================
+   PARTICLES CANVAS (Background)
+   ======================================== */
+#particlesCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* ========================================
+   OFFLINE INDICATOR
+   ======================================== */
+.offline-bar {
+    background: #ff9800;
+    color: #000;
+    text-align: center;
+    padding: 8px;
+    font-weight: bold;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 10000;
+    animation: slideDown 0.5s ease;
+}
+
+@keyframes slideDown {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(0); }
+}
+
+/* ========================================
+   CINEMATIC PROMO BANNER
+   ======================================== */
+.promo-banner {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 800px;
+    background: linear-gradient(135deg, rgba(255, 183, 3, 0.95), rgba(255, 107, 53, 0.95));
+    padding: 16px 24px;
+    border-radius: 60px;
+    text-align: center;
+    z-index: 999;
+    animation: bannerFloat 3s ease-in-out infinite, bannerAppear 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 20px 60px rgba(255, 183, 3, 0.3);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+@keyframes bannerAppear {
+    0% { transform: translateX(-50%) translateY(100px) scale(0.8); opacity: 0; }
+    100% { transform: translateX(-50%) translateY(0) scale(1); opacity: 1; }
+}
+
+@keyframes bannerFloat {
+    0%, 100% { transform: translateX(-50%) translateY(0px); }
+    50% { transform: translateX(-50%) translateY(-8px); }
+}
+
+.promo-banner .promo-text {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    color: #0a0b0d;
+    font-weight: 900;
+    font-size: 1.2rem;
+}
+
+.promo-emoji {
+    font-size: 1.8rem;
+    animation: emojiBounce 1.5s ease-in-out infinite;
+}
+
+@keyframes emojiBounce {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    50% { transform: scale(1.3) rotate(10deg); }
+}
+
+.promo-main {
+    background: rgba(0, 0, 0, 0.1);
+    padding: 5px 20px;
+    border-radius: 30px;
+    backdrop-filter: blur(5px);
+}
+
+.promo-badge {
+    background: #0a0b0d;
+    color: var(--accent-gold);
+    padding: 6px 20px;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    animation: badgePulse 1.5s ease-in-out infinite;
+}
+
+@keyframes badgePulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(255, 183, 3, 0.3); }
+    50% { transform: scale(1.05); box-shadow: 0 0 40px rgba(255, 183, 3, 0.6); }
+}
+
+.promo-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 4px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 0 0 60px 60px;
+    width: 100%;
+    overflow: hidden;
+}
+
+.promo-progress::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: #0a0b0d;
+    animation: promoProgress 10s linear infinite;
+}
+
+@keyframes promoProgress {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+.close-promo {
+    background: rgba(0, 0, 0, 0.2);
+    border: none;
+    color: #0a0b0d;
+    font-size: 1.4rem;
+    cursor: pointer;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.close-promo:hover {
+    background: rgba(0, 0, 0, 0.4);
+    transform: rotate(90deg) scale(1.1);
+}
+
+/* ========================================
+   MAIN DASHBOARD
+   ======================================== */
+.menu-dashboard {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+    position: relative;
+    z-index: 1;
+}
+
+/* ========================================
+   LEFT PANEL
+   ======================================== */
+.info-panel {
+    flex: 1.1;
+    background: linear-gradient(135deg, rgba(15, 17, 21, 0.95) 0%, rgba(22, 25, 32, 0.98) 100%);
+    padding: 50px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    z-index: 2;
+    border-right: 1px solid rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(20px);
+}
+
+/* ========================================
+   BRAND HEADER ANIMATIONS
+   ======================================== */
+.brand-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.brand-header .animate-float {
+    animation: floatElement 4s ease-in-out infinite;
+}
+
+@keyframes floatElement {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+}
+
+.logo-dot {
+    width: 16px;
+    height: 16px;
+    background: var(--accent-green);
+    border-radius: 50%;
+    box-shadow: 0 0 20px var(--glow-green);
+}
+
+.logo-dot.animate-pulse-glow {
+    animation: pulseGlow 2s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 20px var(--glow-green); }
+    50% { box-shadow: 0 0 40px var(--glow-green), 0 0 60px rgba(6, 214, 160, 0.2); }
+}
+
+.restaurant-name {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+}
+
+.restaurant-name.animate-gradient-text {
+    background: linear-gradient(90deg, var(--accent-gold), var(--accent-green), var(--accent-gold));
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientText 4s ease infinite;
+}
+
+@keyframes gradientText {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.brand-subtitle {
+    font-size: 0.9rem;
+    color: var(--accent-gold);
+    opacity: 0.7;
+    font-weight: 400;
+    letter-spacing: 1px;
+}
+
+.brand-subtitle.animate-fade {
+    animation: fadeInOut 3s ease-in-out infinite;
+}
+
+@keyframes fadeInOut {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+}
+
+/* ========================================
+   SPARK EFFECTS (Enhanced)
+   ======================================== */
+.spark-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+    opacity: 0.4;
+}
+
+.spark {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--accent-gold);
+    animation: sparkFloat 4s ease-in-out infinite;
+}
+
+.spark:nth-child(1) { left: 10%; top: 20%; animation-delay: 0s; }
+.spark:nth-child(2) { left: 85%; top: 30%; animation-delay: 0.6s; background: var(--accent-green); }
+.spark:nth-child(3) { left: 20%; top: 70%; animation-delay: 1.2s; background: var(--accent-blue); }
+.spark:nth-child(4) { left: 75%; top: 80%; animation-delay: 1.8s; }
+.spark:nth-child(5) { left: 45%; top: 15%; animation-delay: 2.4s; background: var(--accent-red); }
+.spark:nth-child(6) { left: 60%; top: 65%; animation-delay: 3s; }
+.spark:nth-child(7) { left: 5%; top: 50%; animation-delay: 0.3s; background: var(--accent-green); }
+.spark:nth-child(8) { left: 92%; top: 55%; animation-delay: 2.1s; }
+.spark:nth-child(9) { left: 35%; top: 90%; animation-delay: 1.5s; background: var(--accent-blue); }
+.spark:nth-child(10) { left: 65%; top: 10%; animation-delay: 3.6s; }
+
+@keyframes sparkFloat {
+    0% { transform: translate(0, 0) scale(1); opacity: 0; }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { transform: translate(var(--tx, 50px), var(--ty, -100px)) scale(0); opacity: 0; }
+}
+
+.spark:nth-child(1) { --tx: 80px; --ty: -120px; }
+.spark:nth-child(2) { --tx: -60px; --ty: -150px; }
+.spark:nth-child(3) { --tx: 100px; --ty: -80px; }
+.spark:nth-child(4) { --tx: -80px; --ty: -130px; }
+.spark:nth-child(5) { --tx: 40px; --ty: -160px; }
+.spark:nth-child(6) { --tx: -100px; --ty: -100px; }
+.spark:nth-child(7) { --tx: 120px; --ty: -140px; }
+.spark:nth-child(8) { --tx: -40px; --ty: -170px; }
+.spark:nth-child(9) { --tx: 60px; --ty: -110px; }
+.spark:nth-child(10) { --tx: -120px; --ty: -130px; }
+
+/* ========================================
+   SLIDE WRAPPER & DETAILS
+   ======================================== */
+.slide-wrapper {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+.slide-details {
+    opacity: 0;
+    will-change: transform, opacity;
+    width: 100%;
+}
+
+/* ========================================
+   ANIMATION STYLES (Enhanced)
+   ======================================== */
+
+/* 1. CINEMATIC SLIDE */
+.style-cinematic {
+    animation: cinematicIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes cinematicIn {
+    0% { opacity: 0; transform: perspective(800px) rotateY(-15deg) translateX(-80px) scale(0.9); }
+    100% { opacity: 1; transform: perspective(800px) rotateY(0deg) translateX(0) scale(1); }
+}
+
+/* 2. VERTICAL SCROLL */
+.style-vertical {
+    animation: verticalIn 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes verticalIn {
+    0% { opacity: 0; transform: translateY(100px) scale(0.95); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* 3. ZOOM BURST */
+.style-burst {
+    animation: burstIn 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+@keyframes burstIn {
+    0% { opacity: 0; transform: scale(0.3) rotate(-10deg); filter: blur(15px); }
+    100% { opacity: 1; transform: scale(1) rotate(0deg); filter: blur(0); }
+}
+
+/* 4. GLITCH EFFECT */
+.style-glitch {
+    animation: glitchIn 1s ease forwards;
+}
+@keyframes glitchIn {
+    0% { opacity: 0; transform: translateX(-20px) skewX(-5deg); }
+    20% { opacity: 1; transform: translateX(10px) skewX(3deg); }
+    40% { transform: translateX(-5px) skewX(-2deg); }
+    60% { transform: translateX(3px) skewX(1deg); }
+    80% { transform: translateX(-2px); }
+    100% { transform: translateX(0) skewX(0); }
+}
+
+/* 5. SWIRL EFFECT */
+.style-swirl {
+    animation: swirlIn 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+@keyframes swirlIn {
+    0% { opacity: 0; transform: rotate(180deg) scale(0.3); filter: blur(10px); }
+    100% { opacity: 1; transform: rotate(0deg) scale(1); filter: blur(0); }
+}
+
+/* 6. SLIDE & FADE */
+.style-slide-fade {
+    animation: slideFadeIn 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes slideFadeIn {
+    0% { opacity: 0; transform: translateX(-60px) rotate(-5deg); }
+    100% { opacity: 1; transform: translateX(0) rotate(0deg); }
+}
+
+/* ========================================
+   BADGE ANIMATIONS
+   ======================================== */
+.badge-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.badge {
+    background: rgba(6, 214, 160, 0.1);
+    color: var(--accent-green);
+    padding: 8px 24px;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border: 1px solid rgba(6, 214, 160, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.badge::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(from 0deg, transparent, rgba(6, 214, 160, 0.1), transparent);
+    animation: badgeRotate 4s linear infinite;
+}
+
+@keyframes badgeRotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.badge.animate-stagger {
+    animation: staggerIn 0.8s ease forwards;
+}
+
+@keyframes staggerIn {
+    0% { opacity: 0; transform: scale(0.5) rotate(-10deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+.badge-icon {
+    font-size: 1.2rem;
+    color: var(--accent-gold);
+    animation: iconSpin 3s linear infinite;
+}
+
+@keyframes iconSpin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ========================================
+   FOOD TITLE - TYPEWRITER
+   ======================================== */
+.food-title {
+    font-size: 4.8rem;
+    font-weight: 900;
+    color: var(--accent-gold);
+    margin-bottom: 15px;
+    line-height: 1.1;
+    text-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+    min-height: 100px;
+}
+
+.food-title.animate-typewriter {
+    overflow: hidden;
+    border-right: 3px solid var(--accent-gold);
+    white-space: nowrap;
+    animation: typewriter 2s steps(40) forwards, blinkCursor 0.8s step-end infinite;
+    width: 0;
+    max-width: 100%;
+}
+
+@keyframes typewriter {
+    0% { width: 0; }
+    100% { width: 100%; }
+}
+
+@keyframes blinkCursor {
+    0%, 100% { border-color: var(--accent-gold); }
+    50% { border-color: transparent; }
+}
+
+/* ========================================
+   DESCRIPTION
+   ======================================== */
+.food-desc {
+    font-size: 1.9rem;
+    color: #cbd5e1;
+    max-width: 95%;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    opacity: 0;
+}
+
+.food-desc.animate-fade-up {
+    animation: fadeUp 1s 0.5s ease forwards;
+}
+
+@keyframes fadeUp {
+    0% { opacity: 0; transform: translateY(30px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* ========================================
+   PRICE CONTAINER
+   ======================================== */
+.price-container {
+    display: flex;
+    align-items: baseline;
+    gap: 15px;
+    opacity: 0;
+    margin-bottom: 30px;
+}
+
+.price-container.animate-bounce-in {
+    animation: bounceIn 0.8s 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes bounceIn {
+    0% { opacity: 0; transform: scale(0.3) rotate(-10deg); }
+    50% { opacity: 1; transform: scale(1.1) rotate(2deg); }
+    70% { transform: scale(0.95) rotate(-1deg); }
+    100% { transform: scale(1) rotate(0deg); }
+}
+
+.currency {
+    font-size: 2.2rem;
+    color: var(--accent-green);
+    font-weight: 900;
+}
+
+.price-value {
+    font-size: 5rem;
+    font-weight: 900;
+    letter-spacing: -1px;
+    background: linear-gradient(135deg, var(--accent-gold), #ff8c00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.price-float {
+    font-size: 1.5rem;
+    animation: priceFloat 2s ease-in-out infinite;
+}
+
+@keyframes priceFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-8px) rotate(15deg); }
+}
+
+/* ========================================
+   ORDER BUTTON
+   ======================================== */
+.order-btn {
+    background: linear-gradient(135deg, var(--accent-gold), #ff8c00);
+    border: none;
+    padding: 14px 35px;
+    border-radius: 50px;
+    color: #0a0b0d;
+    font-weight: 900;
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    transition: 0.3s;
+    opacity: 0;
+    box-shadow: 0 10px 30px rgba(255, 183, 3, 0.2);
+    font-family: 'Noto Sans Ethiopic', sans-serif;
+}
+
+.order-btn.animate-slide-btn {
+    animation: slideBtn 0.8s 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes slideBtn {
+    0% { opacity: 0; transform: translateX(-50px) scale(0.8); }
+    100% { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+.order-btn:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 15px 40px rgba(255, 183, 3, 0.4);
+}
+
+.order-btn .btn-arrow {
+    transition: 0.3s;
+}
+
+.order-btn:hover .btn-arrow {
+    transform: translateX(8px);
+}
+
+/* ========================================
+   PROGRESS BAR WITH GLOW
+   ======================================== */
+.progress-track {
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    overflow: visible;
+    position: relative;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent-green), var(--accent-gold), var(--accent-green));
+    background-size: 200% 100%;
+    border-radius: 10px;
+    transition: width 0.05s linear;
+    position: relative;
+    animation: progressGradient 2s linear infinite;
+}
+
+@keyframes progressGradient {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+}
+
+.progress-glow {
+    position: absolute;
+    top: -5px;
+    left: 0;
+    width: 100%;
+    height: 14px;
+    background: radial-gradient(ellipse at center, rgba(6, 214, 160, 0.2), transparent 70%);
+    filter: blur(10px);
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+/* ========================================
+   SLIDE COUNTER
+   ======================================== */
+.slide-counter {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    font-weight: 300;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    margin-top: 15px;
+}
+
+.slide-counter #slideNumber {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--accent-gold);
+}
+
+.slide-counter .counter-total {
+    color: var(--text-muted);
+    opacity: 0.5;
+}
+
+/* ========================================
+   RIGHT PANEL - VISUAL
+   ======================================== */
+.visual-panel {
+    flex: 1.3;
+    position: relative;
+    background: #000;
+    overflow: hidden;
+}
+
+/* ========================================
+   PARALLAX OVERLAY
+   ======================================== */
+.parallax-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(ellipse at center, transparent 30%, rgba(0, 0, 0, 0.3) 100%);
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* ========================================
+   MAIN IMAGE
+   ======================================== */
+.main-food-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform;
+}
+
+.main-food-img.img-animate {
+    animation: cinematicZoom 8s ease-out infinite alternate;
+}
+
+@keyframes cinematicZoom {
+    0% { transform: scale(1) translateX(0); }
+    100% { transform: scale(1.1) translateX(-2%); }
+}
+
+/* ========================================
+   IMAGE OVERLAYS (Multi-layer)
+   ======================================== */
+.image-overlay-top {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 40%;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.6) 0%, transparent 100%);
+    z-index: 1;
+    pointer-events: none;
+}
+
+.image-overlay-bottom {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 40%;
+    background: linear-gradient(0deg, rgba(0, 0, 0, 0.8) 0%, transparent 100%);
+    z-index: 1;
+    pointer-events: none;
+}
+
+.image-overlay-side {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 30%;
+    height: 100%;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.7) 0%, transparent 100%);
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* ========================================
+   CINEMATIC SPECIAL OFFER BADGE
+   ======================================== */
+.special-offer {
+    position: absolute;
+    top: 40px;
+    left: 40px;
+    z-index: 5;
+    background: linear-gradient(135deg, #ff006e, #ff4500);
+    color: white;
+    padding: 20px 30px;
+    border-radius: 50%;
+    font-weight: 900;
+    text-align: center;
+    line-height: 1.2;
+    box-shadow: 0 0 0 0 rgba(255, 0, 110, 0.5);
+    animation: ringPulse 2s ease-in-out infinite, floatBounce 3s ease-in-out infinite;
+    min-width: 100px;
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+@keyframes ringPulse {
+    0% { box-shadow: 0 0 0 0 rgba(255, 0, 110, 0.7); }
+    70% { box-shadow: 0 0 0 30px rgba(255, 0, 110, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 0, 110, 0); }
+}
+
+@keyframes floatBounce {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-15px) rotate(3deg); }
+}
+
+.offer-percent {
+    font-size: 1.8rem;
+    line-height: 1;
+}
+
+.offer-label {
+    font-size: 0.7rem;
+    font-weight: 400;
+    opacity: 0.9;
+    display: block;
+    margin-top: 2px;
+}
+
+.offer-ring {
+    position: absolute;
+    top: -8px;
+    left: -8px;
+    right: -8px;
+    bottom: -8px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    animation: ringRotate 8s linear infinite;
+}
+
+@keyframes ringRotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.offer-sparkles {
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    font-size: 0.8rem;
+    opacity: 0.6;
+    animation: sparkleFloat 2s ease-in-out infinite;
+}
+
+@keyframes sparkleFloat {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-10px) scale(1.3); }
+}
+
+/* ========================================
+   FLOATING ICONS
+   ======================================== */
+.floating-icons {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.float-icon {
+    position: absolute;
+    font-size: 2.5rem;
+    opacity: 0.15;
+    animation: iconFloat 6s ease-in-out infinite;
+}
+
+@keyframes iconFloat {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    33% { transform: translateY(-20px) rotate(5deg); }
+    66% { transform: translateY(10px) rotate(-5deg); }
+}
+
+/* ========================================
+   QR CODE BOX
+   ======================================== */
+.qr-overlay-box {
+    position: absolute;
+    bottom: 40px;
+    right: 40px;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 20px;
+    border-radius: 20px;
+    text-align: center;
+    z-index: 10;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+    color: #000;
+    backdrop-filter: blur(20px);
+    transition: 0.3s;
+    min-width: 160px;
+}
+
+.qr-overlay-box.animate-float {
+    animation: qrFloat 4s ease-in-out infinite;
+}
+
+@keyframes qrFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+.qr-overlay-box:hover {
+    transform: scale(1.05) translateY(-5px);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.9);
+}
+
+.qr-overlay-box p {
+    font-size: 0.9rem;
+    font-weight: 800;
+    margin-top: 12px;
+    color: #1e293b;
+}
+
+.qr-pulse {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    width: 20px;
+    height: 20px;
+    background: var(--accent-green);
+    border-radius: 50%;
+    animation: qrPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes qrPulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.3); opacity: 0.5; }
+}
+
+/* ========================================
+   NAVIGATION DOTS
+   ======================================== */
+.nav-dots {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 12px;
+    z-index: 10;
+}
+
+.nav-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    cursor: pointer;
+    transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.nav-dot:hover {
+    background: rgba(255, 255, 255, 0.4);
+    transform: scale(1.2);
+}
+
+.nav-dot.active {
+    background: var(--accent-gold);
+    width: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px var(--glow-gold);
+}
+
+/* ========================================
+   CONFETTI
+   ======================================== */
+.confetti-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    overflow: hidden;
+}
+
+.confetti-piece {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    top: -20px;
+    animation: confettiFall linear infinite;
+}
+
+@keyframes confettiFall {
+    0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg) scale(0.5); opacity: 0; }
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+@media (max-width: 900px) {
+    .menu-dashboard {
+        flex-direction: column-reverse;
+        overflow-y: auto;
+    }
+
+    .info-panel {
+        padding: 30px;
+        height: auto;
+        min-height: 60vh;
+    }
+
+    .visual-panel {
+        height: 50vh;
+        min-height: 300px;
+    }
+
+    .food-title {
+        font-size: 2.8rem;
+        min-height: 60px;
+        white-space: normal;
+    }
+
+    .food-title.animate-typewriter {
+        white-space: normal;
+        border-right: none;
+        animation: none;
+        width: 100% !important;
+        opacity: 1;
+    }
+
+    .food-desc {
+        font-size: 1.2rem;
+        max-width: 100%;
+    }
+
+    .price-value {
+        font-size: 3.5rem;
+    }
+
+    .badge {
+        font-size: 0.9rem;
+        padding: 6px 16px;
+    }
+
+    .image-overlay-side {
+        width: 100%;
+        height: 40%;
+        background: linear-gradient(180deg, rgba(0, 0, 0, 0.3) 0%, transparent 50%, rgba(0, 0, 0, 0.6) 100%);
+    }
+
+    .image-overlay-top,
+    .image-overlay-bottom {
+        display: none;
+    }
+
+    .qr-overlay-box {
+        bottom: 20px;
+        right: 20px;
+        padding: 15px;
+        min-width: 120px;
+    }
+
+    .qr-overlay-box #qrcode canvas {
+        width: 100px !important;
+        height: 100px !important;
+    }
+
+    .special-offer {
+        top: 20px;
+        left: 20px;
+        padding: 15px 20px;
+        min-width: 70px;
+        min-height: 70px;
+        font-size: 0.9rem;
+    }
+
+    .offer-percent {
+        font-size: 1.2rem;
+    }
+
+    .promo-banner {
+        bottom: 15px;
+        padding: 12px 18px;
+        width: 95%;
+        border-radius: 30px;
+    }
+
+    .promo-banner .promo-text {
+        font-size: 0.9rem;
+        gap: 10px;
+    }
+
+    .promo-emoji {
+        font-size: 1.2rem;
+    }
+
+    .promo-main {
+        padding: 4px 12px;
+    }
+
+    .promo-badge {
+        font-size: 0.75rem;
+        padding: 4px 12px;
+    }
+
+    .close-promo {
+        width: 28px;
+        height: 28px;
+        font-size: 1rem;
+    }
+
+    .brand-header {
+        gap: 10px;
+    }
+
+    .restaurant-name {
+        font-size: 1.3rem;
+    }
+
+    .brand-subtitle {
+        font-size: 0.7rem;
+    }
+
+    .floating-icons {
+        display: none;
+    }
+
+    .order-btn {
+        padding: 10px 24px;
+        font-size: 0.9rem;
+    }
+
+    .slide-counter {
+        font-size: 0.8rem;
+    }
+
+    .slide-counter #slideNumber {
+        font-size: 1.1rem;
+    }
+
+    .nav-dots {
+        bottom: 20px;
+        gap: 8px;
+    }
+
+    .nav-dot {
+        width: 8px;
+        height: 8px;
+    }
+
+    .nav-dot.active {
+        width: 24px;
+    }
+}
+
+@media (max-width: 480px) {
+    .info-panel {
+        padding: 20px;
+    }
+
+    .food-title {
+        font-size: 2rem;
+        min-height: 50px;
+    }
+
+    .price-value {
+        font-size: 2.8rem;
+    }
+
+    .currency {
+        font-size: 1.5rem;
+    }
+
+    .food-desc {
+        font-size: 1rem;
+        margin-bottom: 15px;
+    }
+
+    .promo-banner .promo-text {
+        font-size: 0.75rem;
+        gap: 6px;
+    }
+
+    .promo-banner {
+        padding: 10px 14px;
+        border-radius: 20px;
+        bottom: 10px;
+    }
+
+    .special-offer {
+        top: 12px;
+        left: 12px;
+        padding: 10px 14px;
+        min-width: 55px;
+        min-height: 55px;
+    }
+
+    .offer-percent {
+        font-size: 0.9rem;
+    }
+
+    .offer-label {
+        font-size: 0.5rem;
+    }
+
+    .qr-overlay-box {
+        bottom: 12px;
+        right: 12px;
+        padding: 10px;
+        min-width: 90px;
+    }
+
+    .qr-overlay-box #qrcode canvas {
+        width: 70px !important;
+        height: 70px !important;
+    }
+
+    .qr-overlay-box p {
+        font-size: 0.6rem;
+        margin-top: 6px;
+    }
+
+    .order-btn {
+        padding: 8px 18px;
+        font-size: 0.8rem;
+        gap: 8px;
+    }
+}
+/* ========================================
+   PHOTO CAROUSEL - NEW!
+   ======================================== */
+.photo-carousel {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.carousel-track {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform;
+}
+
+.carousel-slide {
+    min-width: 100%;
+    height: 100%;
+    flex-shrink: 0;
+    position: relative;
+}
+
+.carousel-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Each slide has its own zoom animation */
+.carousel-slide .slide-zoom {
+    animation: carouselZoom 8s ease-out infinite alternate;
+}
+
+@keyframes carouselZoom {
+    0% { transform: scale(1) translateX(0); }
+    100% { transform: scale(1.1) translateX(-2%); }
+}
+
+/* Different zoom directions for variety */
+.carousel-slide .slide-zoom-right {
+    animation: zoomRight 8s ease-out infinite alternate;
+}
+
+@keyframes zoomRight {
+    0% { transform: scale(1) translateX(0); }
+    100% { transform: scale(1.1) translateX(3%); }
+}
+
+.carousel-slide .slide-zoom-left {
+    animation: zoomLeft 8s ease-out infinite alternate;
+}
+
+@keyframes zoomLeft {
+    0% { transform: scale(1) translateX(0); }
+    100% { transform: scale(1.1) translateX(-3%); }
+}
+
+.carousel-slide .slide-zoom-up {
+    animation: zoomUp 8s ease-out infinite alternate;
+}
+
+@keyframes zoomUp {
+    0% { transform: scale(1) translateY(0); }
+    100% { transform: scale(1.1) translateY(-3%); }
+}
+
+.carousel-slide .slide-zoom-down {
+    animation: zoomDown 8s ease-out infinite alternate;
+}
+
+@keyframes zoomDown {
+    0% { transform: scale(1) translateY(0); }
+    100% { transform: scale(1.1) translateY(3%); }
+}
+
+/* Slide overlay for smooth transitions */
+.carousel-slide::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0) 50%, rgba(0,0,0,0.1) 100%);
+    pointer-events: none;
+}
+
+/* ========================================
+   PHOTO INDICATORS
+   ======================================== */
+.photo-indicators {
+    position: absolute;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 5;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 8px 16px;
+    border-radius: 30px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.photo-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+}
+
+.photo-dot:hover {
+    background: rgba(255, 255, 255, 0.4);
+    transform: scale(1.2);
+}
+
+.photo-dot.active {
+    background: var(--accent-gold);
+    width: 24px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px var(--glow-gold);
+}
+
+/* Active dot progress ring */
+.photo-dot.active::after {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    right: -4px;
+    bottom: -4px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 183, 3, 0.3);
+    animation: dotRingPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes dotRingPulse {
+    0%, 100% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(1.3); opacity: 0; }
+}
+
+/* ========================================
+   CAROUSEL TRANSITION OVERLAY
+   ======================================== */
+.carousel-transition {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(ellipse at center, rgba(255, 183, 3, 0.1) 0%, transparent 70%);
+    transition: opacity 0.6s ease;
+}
+
+.carousel-transition.active {
+    opacity: 1;
+}
+
+/* ========================================
+   RESPONSIVE UPDATES
+   ======================================== */
+@media (max-width: 900px) {
+    .photo-indicators {
+        bottom: 60px;
+        padding: 6px 12px;
+        gap: 8px;
+    }
+    
+    .photo-dot {
+        width: 6px;
+        height: 6px;
+    }
+    
+    .photo-dot.active {
+        width: 18px;
+    }
+    
+    .photo-dot.active::after {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .photo-indicators {
+        bottom: 50px;
+        padding: 4px 10px;
+        gap: 6px;
+    }
+    
+    .photo-dot {
+        width: 5px;
+        height: 5px;
+    }
+    
+    .photo-dot.active {
+        width: 14px;
+    }
+}
